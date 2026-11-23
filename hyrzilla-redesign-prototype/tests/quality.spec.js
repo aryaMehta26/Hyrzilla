@@ -2,6 +2,23 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const routes = ['/', '/professionals', '/employers', '/pricing', '/insights', '/about', '/contact', '/privacy', '/terms'];
+test('restart support is exclusive to Executive and popularity claims are absent', async ({ page }) => {
+  await page.goto('/pricing');
+  const elite = page.locator('.price-card').filter({ has: page.getByRole('heading', { name: 'Elite Search Partner', exact: true }) });
+  const executive = page.locator('.price-card').filter({ has: page.getByRole('heading', { name: 'Executive Concierge', exact: true }) });
+  await expect(elite).toContainText('$1,800');
+  await expect(elite).not.toContainText('restart');
+  await expect(executive).toContainText('$3,000');
+  await expect(executive).toContainText('8-month restart support with no new upfront fee');
+  await expect(page.getByText('MOST CHOSEN', { exact: true })).toHaveCount(0);
+  const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: 'Restart support', exact: true }) });
+  await expect(row.getByRole('cell').nth(3)).toHaveText('Not included');
+  await expect(row.getByRole('cell').nth(4)).toHaveText('8 months · no new upfront fee');
+  await expect(page.getByText('Only Executive Concierge ($3,000) includes', { exact: false })).toBeVisible();
+  await page.goto('/professionals');
+  await expect(page.getByText('Only Executive Concierge ($3,000) includes', { exact: false })).toBeVisible();
+});
+
 for (const width of [390, 1440]) {
   test(`public routes: metadata, runtime and layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
