@@ -1,12 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm --prefix hyrzilla-redesign-prototype run build",
-  "outputDirectory": "hyrzilla-redesign-prototype/dist",
+  "installCommand": "npm --prefix homepage-3d ci",
+  "buildCommand": "npm --prefix homepage-3d run build",
+  "outputDirectory": "homepage-3d/dist",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "hyrzilla.com" }], "destination": "https://www.hyrzilla.com/:path*", "permanent": true },
-    { "source": "/candidates/:path*", "destination": "/professionals", "permanent": true },
-    { "source": "/hiring-teams/:path*", "destination": "/employers", "permanent": true }
-  ]
+  "trailingSlash": false
 }
