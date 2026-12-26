@@ -4,5 +4,16 @@
   "buildCommand": "npm --prefix homepage-3d run build",
   "outputDirectory": "homepage-3d/dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' 'unsafe-inline'"
+        }
+      ]
+    }
+  ]
 }
